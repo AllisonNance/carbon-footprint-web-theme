@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
-import { portfolioItemBySlugQuery } from "@/sanity/lib/queries";
+import {
+  portfolioItemBySlugQuery,
+  siteSettingsQuery,
+} from "@/sanity/lib/queries";
 import { ProseBlock } from "@components/atoms/ProseBlock";
 import { PortableText } from "@components/atoms/PortableText";
 import { Breadcrumb } from "@components/molecules/Breadcrumb";
@@ -12,6 +15,8 @@ import { hasPortfolioAccess } from "@/lib/portfolioAccess";
 import { PageLayout } from "@components/templates/PageLayout";
 import { WorkSections } from "./WorkSections";
 import { PasswordGate } from "./PasswordGate";
+import { StickyCrumb } from "./StickyCrumb";
+import { MoreWork, type MoreWorkItem } from "./MoreWork";
 import styles from "./page.module.css";
 
 interface PortfolioItemData {
@@ -83,15 +88,25 @@ export default async function PortfolioItemPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [item, { header, footer }]: [
+  // `header` is left unused: case study pages show no site header.
+  const [item, { footer }, settings]: [
     PortfolioItemData | null,
     Awaited<ReturnType<typeof getSiteChrome>>,
+    { featuredWork?: MoreWorkItem[] } | null,
   ] = await Promise.all([
     client.fetch(portfolioItemBySlugQuery, { slug }),
     getSiteChrome(),
+    client.fetch(siteSettingsQuery),
   ]);
 
   if (!item) notFound();
+
+  // Every other case study the home page links to (no placeholders).
+  const moreWork = (settings?.featuredWork ?? []).filter(
+    (w) => !w.isPlaceholder && w.slug && w.slug !== item.slug,
+  );
+  const moreWorkSection =
+    moreWork.length > 0 ? <MoreWork items={moreWork} /> : null;
 
   const locked =
     Boolean(item.isPasswordProtected) && !(await hasPortfolioAccess());
@@ -147,28 +162,30 @@ export default async function PortfolioItemPage({
     // Only the title and breadcrumb render; the image, project info and
     // sections never reach the page until the password is entered.
     return (
-      <PageLayout hideDefaultHeader header={header} footer={footer}>
+      <PageLayout hideDefaultHeader footer={footer}>
         <div className={styles.sectionLayout}>
-          <div className={`${styles.crumbSlot} ${styles.crumbSlotNarrow}`}>
-            {breadcrumb}
-          </div>
+          <StickyCrumb narrow>{breadcrumb}</StickyCrumb>
           <div className={styles.heroSlot}>
             <PortfolioItemHero heading={item.title} />
             <PasswordGate slug={item.slug} />
           </div>
+          {moreWorkSection && (
+            <div className={styles.afterSlot}>{moreWorkSection}</div>
+          )}
         </div>
       </PageLayout>
     );
   }
 
   return (
-    <PageLayout
-      hideDefaultHeader
-      header={header}
-      footer={footer}
-    >
+    <PageLayout hideDefaultHeader footer={footer}>
       {sections.length > 0 ? (
-        <WorkSections breadcrumb={breadcrumb} hero={hero} sections={sections}>
+        <WorkSections
+          breadcrumb={breadcrumb}
+          hero={hero}
+          sections={sections}
+          after={moreWorkSection}
+        >
           {sections.map((section) => (
             <section key={section.key} id={section.target}>
               {section.navLabel && (
@@ -182,8 +199,11 @@ export default async function PortfolioItemPage({
         </WorkSections>
       ) : (
         <div className={styles.sectionLayout}>
-          <div className={styles.crumbSlot}>{breadcrumb}</div>
+          <StickyCrumb>{breadcrumb}</StickyCrumb>
           <div className={styles.heroSlot}>{hero}</div>
+          {moreWorkSection && (
+            <div className={styles.afterSlot}>{moreWorkSection}</div>
+          )}
         </div>
       )}
     </PageLayout>

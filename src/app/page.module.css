@@ -105,3 +105,302 @@
     margin-block-start: var(--spacing-07);
   }
 }
+
+/* ---------- Approach ------------------------------------------------ */
+
+/* Light blue band (the hero's), full window width, running down to the
+ * footer. Same spread-shadow technique as .hero. */
+.approach {
+  --approach-bg: #dbe7ff;
+  --approach-ink: #0b1f66;
+
+  box-sizing: border-box;
+  max-width: 75rem; /* 1200px */
+  margin-inline: auto;
+  margin-block-start: var(--spacing-10);
+  width: 100%;
+  padding-block: var(--spacing-12);
+  color: var(--approach-ink);
+  background-color: var(--approach-bg);
+  box-shadow: 0 0 0 100vmax var(--approach-bg);
+  clip-path: inset(0 -100vmax);
+}
+
+.approachTitle {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-family-display); /* Archivo */
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  margin-inline-start: -0.04em;
+}
+
+.approachLede {
+  margin: var(--spacing-06) 0 0;
+  color: inherit;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+/* Three cards in a ruled grid. No numbers; instead the cards step from
+ * light to dark blue, left to right (top to bottom on phones). Navy text
+ * stays at 8:1 or better on the darkest card. */
+.approachCards {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: var(--spacing-10) 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--approach-ink);
+}
+
+.approachCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-09);
+  justify-content: space-between;
+  min-block-size: 16rem;
+  padding: var(--spacing-07);
+}
+
+.approachCard:nth-child(1) {
+  background-color: #f0f5ff;
+}
+
+.approachCard:nth-child(2) {
+  background-color: #c4d7ff;
+}
+
+.approachCard:nth-child(3) {
+  background-color: #9ebdff;
+}
+
+.approachCard + .approachCard {
+  border-block-start: 1px solid var(--approach-ink);
+}
+
+.approachCardTitle {
+  margin: 0;
+  max-width: 11em;
+  color: inherit;
+  font-family: var(--font-family-display); /* Archivo */
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.approachCardBody {
+  margin: 0;
+  max-width: 30em;
+  color: inherit;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 66rem) {
+  .approachCards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .approachCard {
+    min-block-size: 26rem;
+  }
+
+  .approachCard + .approachCard {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--approach-ink);
+  }
+}
+
+@media (max-width: 41.99rem) {
+  .approach {
+    margin-block-start: var(--spacing-07);
+    padding-block: var(--spacing-10);
+  }
+}
+
+/* About: white section after the Approach band. A half-width intro
+ * beside two quarter-width lists, then a "What I'm reading" row. */
+.about {
+  --about-ink: #0b1f66;
+
+  box-sizing: border-box;
+  max-width: 75rem; /* 1200px */
+  margin-inline: auto;
+  /* Cancel the page's 48px flex gap so the white band meets the blue one. */
+  margin-block-start: calc(-1 * var(--spacing-09));
+  /* Run the white band under the footer's 120px top spacing, so no strip
+   * of page background shows between this section and the footer. */
+  margin-block-end: -7.5rem;
+  width: 100%;
+  padding-block: var(--spacing-12) calc(var(--spacing-12) + 7.5rem);
+  color: var(--about-ink);
+  background-color: #fff;
+  box-shadow: 0 0 0 100vmax #fff;
+  clip-path: inset(0 -100vmax);
+}
+
+.aboutRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-09);
+}
+
+.aboutTitle {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-family-display); /* Archivo */
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  margin-inline-start: -0.04em;
+}
+
+.aboutLede {
+  margin: var(--spacing-09) 0 0;
+  color: inherit;
+  font-family: var(--font-family-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.aboutText {
+  margin: var(--spacing-06) 0 0;
+  max-width: 36em;
+  color: inherit;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* List columns sit under a heavy rule, with thin dividers between. */
+.aboutColumn {
+  padding-block-start: var(--spacing-06);
+  border-block-start: 1px solid var(--border-subtle-00);
+}
+
+.aboutLists {
+  display: grid;
+  gap: var(--spacing-09);
+}
+
+.aboutLabel {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aboutList {
+  display: grid;
+  gap: var(--spacing-04);
+  margin: var(--spacing-06) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-family-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* Light gray card around the reading row. */
+.reading {
+  margin-block-start: var(--spacing-12);
+  padding: var(--spacing-09);
+  background-color: var(--layer-01);
+}
+
+.readingBook {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-07);
+  margin: var(--spacing-07) 0 0;
+}
+
+.readingCover {
+  display: block;
+  flex: none;
+  inline-size: 10rem;
+  block-size: auto;
+}
+
+.readingTitle {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-family-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.readingAuthor {
+  margin: var(--spacing-03) 0 0;
+  color: inherit;
+  font-size: 1.125rem;
+}
+
+.readingQuote {
+  margin: var(--spacing-07) 0 0;
+  max-width: 42em;
+  padding: 0;
+}
+
+.readingQuote p {
+  margin: 0;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 42rem) {
+  .readingBook {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 66rem) {
+  .aboutRow {
+    grid-template-columns: 3fr 1fr;
+    gap: 0;
+  }
+
+  .aboutIntro {
+    padding-inline-end: var(--spacing-10);
+  }
+
+  /* Practice and Experience stack in the last quarter, bottom-aligned
+   * with the intro text. */
+  .aboutLists {
+    align-self: end;
+  }
+
+}
+
+@media (max-width: 41.99rem) {
+  .about {
+    padding-block: var(--spacing-10) calc(var(--spacing-10) + 7.5rem);
+  }
+
+  .reading {
+    margin-block-start: var(--spacing-10);
+    padding: var(--spacing-07) var(--spacing-06);
+  }
+}
+
+/* Targets of the header's Work / Approach / About links: stop below the
+ * fixed 48px header instead of under it. */
+.anchor {
+  scroll-margin-block-start: 3rem;
+}

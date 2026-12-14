@@ -79,7 +79,7 @@ export const PortfolioItemCard = forwardRef<
 
   const content = (
     <>
-      <div className={`${styles.eyebrow} type-label-01`}>
+      <div className={styles.eyebrow}>
         <span className={styles.eyebrowIcon} aria-hidden>
           {portfolioItemTypeIcon ?? <Catalog size={16} />}
         </span>
@@ -99,12 +99,12 @@ export const PortfolioItemCard = forwardRef<
 
       {/* Text column: left of the image from 66rem up, below it on smaller screens. */}
       <div className={styles.body}>
-        <h3 className={`${styles.title} type-heading-03`}>
+        <h3 className={styles.title}>
           {href ? <span className={styles.titleLink}>{title}</span> : title}
         </h3>
 
         {description && (
-          <p className={`${styles.description} type-body-01`}>{description}</p>
+          <p className={styles.description}>{description}</p>
         )}
 
         {contributionTags && contributionTags.length > 0 && (

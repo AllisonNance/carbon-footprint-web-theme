@@ -1,0 +1,52 @@
+/* Very light blue (lighter than the hero's #dbe7ff), navy arrow. */
+.button {
+  position: fixed;
+  z-index: 50;
+  inset-block-end: var(--spacing-07);
+  inset-inline-end: var(--spacing-07);
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  padding: 0;
+  color: #0b1f66;
+  background-color: #f0f5ff;
+  border: 1px solid #0b1f66;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  /* --lift (set in BackToTop.tsx) raises it above the footer. */
+  transform: translateY(calc(0.5rem - var(--lift, 0px)));
+  transition:
+    opacity 160ms ease,
+    background-color 120ms ease;
+}
+
+.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(calc(-1 * var(--lift, 0px)));
+}
+
+.button:hover {
+  background-color: #dbe7ff;
+}
+
+.button:focus-visible {
+  outline: 2px solid #0b1f66;
+  outline-offset: 2px;
+}
+
+@media (max-width: 41.99rem) {
+  .button {
+    inset-block-end: var(--spacing-06);
+    inset-inline-end: var(--spacing-06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

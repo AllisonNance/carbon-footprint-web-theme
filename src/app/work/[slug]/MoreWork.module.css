@@ -1,0 +1,123 @@
+/* "More Work": closes a case study with the other linked case studies.
+ * Ruled off from the content above; cards two to a row
+ * (there are usually two others), one per row on phones. */
+.moreWork {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 75rem; /* 1200px, the hero's width */
+  margin-inline: auto;
+  margin-block-start: var(--spacing-12);
+  padding-block: var(--spacing-09) var(--spacing-12);
+  border-block-start: 1px solid var(--border-subtle-00);
+  color: #0b1f66;
+}
+
+.title {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-family-display); /* Archivo */
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-09) var(--spacing-07);
+  margin: var(--spacing-09) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  color: inherit; /* navy */
+  text-decoration: none;
+}
+
+.media {
+  aspect-ratio: 16 / 10; /* as on the home page cards */
+  overflow: hidden;
+  background-color: var(--layer-01);
+}
+
+.media img,
+.media video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform var(--motion-duration-slow, 320ms) ease-out;
+}
+
+.card:hover .media img,
+.card:hover .media video,
+.card:focus-visible .media img,
+.card:focus-visible .media video {
+  transform: scale(1.03);
+}
+
+/* Title, hover underline and client match the home page cards
+ * (PortfolioItemCard.module.css). */
+.cardTitle {
+  margin: var(--spacing-05) 0 var(--spacing-03);
+  color: inherit;
+  font-family: var(--font-family-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(#0b1f66, #0b1f66);
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--motion-duration-base, 110ms) ease;
+}
+
+.card:hover .titleLink,
+.card:focus-visible .titleLink {
+  background-size: 100% 1px;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: var(--spacing-02);
+}
+
+.client {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-family-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 42rem) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 41.99rem) {
+  .moreWork {
+    margin-block-start: var(--spacing-10);
+    padding-block: var(--spacing-07) var(--spacing-10);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media img,
+  .media video {
+    transition: none;
+  }
+}

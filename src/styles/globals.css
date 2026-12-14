@@ -113,3 +113,11 @@ h3 {
     background-size: 100% 1px;
   }
 }
+
+/* Glide to in-page anchors (header section links), unless the visitor
+ * prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

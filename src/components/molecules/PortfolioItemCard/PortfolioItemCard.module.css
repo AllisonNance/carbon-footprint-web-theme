@@ -6,10 +6,13 @@
  */
 
 .card {
+  /* Navy ink, as in the hero, Approach and About sections. */
+  --card-ink: #0b1f66;
+
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  color: var(--text-primary);
+  color: var(--card-ink);
   text-decoration: none;
   min-inline-size: 0;
   min-block-size: 0;
@@ -73,12 +76,18 @@
 
 /* ---------- Eyebrow ------------------------------------------------ */
 
+/* Small mono caps, like the About section's column labels. */
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-03);
-  color: var(--text-secondary);
+  color: var(--card-ink);
   margin-block-end: var(--spacing-05);
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .eyebrowIcon {
@@ -166,10 +175,13 @@
 
 /* ---------- Description ---------------------------------------------- */
 
+/* Body text sized like the Approach and About paragraphs. */
 .description {
-  margin: 0 0 var(--spacing-05) 0;
-  max-width: 700px;
-  color: var(--text-secondary);
+  margin: 0 0 var(--spacing-06) 0;
+  max-width: 36em;
+  color: var(--card-ink);
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
 /* ---------- Contribution tags --------------------------------------- */
@@ -183,9 +195,15 @@
 
 /* ---------- Title -------------------------------------------------- */
 
+/* Archivo, set tight like the hero, Approach and About headings. */
 .title {
-  margin: 0 0 var(--spacing-03) 0;
-  color: var(--gray-80);
+  margin: 0 0 var(--spacing-05) 0;
+  color: var(--card-ink);
+  font-family: var(--font-family-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   overflow-wrap: anywhere;
 }
 
@@ -210,26 +228,27 @@
 .meta {
   display: flex;
   align-items: baseline;
-  gap: var(--spacing-02);
+  gap: var(--spacing-03);
+  flex-wrap: wrap; /* long client names wrap instead of being cut off */
   margin-block-start: auto;
-  color: var(--text-secondary);
-  white-space: nowrap;
+  color: var(--card-ink);
 }
 
 .year {
   font-family: var(--font-family-mono);
-  font-size: 0.875rem;
-  color: var(--taupe-90); /* 4.9:1; taupe-80 was 3.9:1 */
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
 }
 
 .dot {
-  color: var(--text-secondary);
+  color: inherit;
 }
 
 .client {
-  font-size: 0.875rem;
-  color: var(--text-primary);
-  font-weight: var(--font-weight-medium, 500);
+  font-family: var(--font-family-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 /* ============================================================= */
@@ -264,6 +283,13 @@
   inset-block-start: calc(var(--spacing-11) / -2);
   border-block-start: 1px solid var(--border-subtle-00);
   pointer-events: none;
+}
+
+/* No divider above or below an unlinked (Coming Soon) card: its gray
+ * background already sets it apart. */
+.grid > .cardUnlinked::before,
+.grid > .cardUnlinked + *::before {
+  content: none;
 }
 
 /* ---------- Konami Code theme (see src/styles/konami.css) ---------- */

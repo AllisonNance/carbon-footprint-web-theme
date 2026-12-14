@@ -49,12 +49,12 @@ export const PortfolioItemHero = forwardRef<HTMLElement, PortfolioItemHeroProps>
         <div className={styles.inner}>
           <div className={styles.top}>
             <div className={styles.content}>
-              <h1 className={`${styles.heading} type-fluid-heading-05`}>
+              <h1 className={styles.heading}>
                 {heading}
               </h1>
 
               {description && (
-                <p className={`${styles.description} type-body-01`}>
+                <p className={styles.description}>
                   {description}
                 </p>
               )}
@@ -74,10 +74,10 @@ export const PortfolioItemHero = forwardRef<HTMLElement, PortfolioItemHeroProps>
                       {tile.icon}
                     </div>
                   )}
-                  <p className={`${styles.tileLabel} type-heading-compact-01`}>
+                  <p className={styles.tileLabel}>
                     {tile.label}
                   </p>
-                  <p className={`${styles.tileValue} type-body-01`}>
+                  <p className={styles.tileValue}>
                     {tile.value}
                   </p>
                 </Tile>

@@ -2,7 +2,9 @@
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
-  color: var(--text-primary);
+  /* Navy ink and Archivo display type, as on the home page. */
+  --hero-ink: #0b1f66;
+  color: var(--hero-ink);
 }
 
 .inner {
@@ -74,12 +76,19 @@
 
 .heading {
   margin: 0;
-  color: var(--gray-80);
+  color: inherit;
+  font-family: var(--font-family-display); /* Archivo */
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
 .description {
   margin: 0;
-  color: var(--text-secondary);
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1.5;
 }
 
 /* ---------- Metadata tiles ---------------------------------------- */
@@ -151,17 +160,28 @@
 
 .tileIcon {
   display: flex;
-  color: var(--icon-secondary);
+  color: inherit;
 }
 
+/* Small mono caps, like the About section's column labels. */
 .tileLabel {
-  margin: 0;
-  color: var(--text-primary);
+  margin: 0 0 var(--spacing-03);
+  color: inherit;
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .tileValue {
   margin: 0;
-  color: var(--text-secondary);
+  color: inherit;
+  font-family: var(--font-family-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 /* ---------- Media ------------------------------------------------- */

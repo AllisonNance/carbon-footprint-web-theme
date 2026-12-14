@@ -4,6 +4,7 @@ import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import { layoutAssetsQuery } from "@/sanity/lib/queries";
 import { SiteCursor } from "@components/atoms/SiteCursor";
+import { BackToTop } from "@components/atoms/BackToTop";
 import { KonamiCode, KONAMI_RESTORE_SCRIPT } from "@components/atoms/KonamiCode";
 import "@styles/globals.css";
 
@@ -94,6 +95,7 @@ export default async function RootLayout({
         <SiteCursor />
         <KonamiCode />
         {children}
+        <BackToTop />
       </body>
     </html>
   );

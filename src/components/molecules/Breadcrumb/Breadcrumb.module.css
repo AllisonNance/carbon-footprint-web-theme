@@ -4,7 +4,7 @@
   font-family: var(--font-family-sans);
   font-size: 1rem;
   line-height: 1.5rem;
-  color: var(--text-secondary);
+  color: rgb(11 31 102 / 0.72);
 }
 
 .list {
@@ -26,13 +26,13 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-02);
-  color: var(--text-secondary);
+  color: rgb(11 31 102 / 0.72);
   text-decoration: none;
   transition: color var(--motion-duration-base, 110ms) ease;
 }
 
 .parent:hover {
-  color: var(--text-primary);
+  color: #0b1f66;
 }
 
 .parent:focus-visible {
@@ -51,9 +51,9 @@
 
 .separator {
   margin-inline: var(--spacing-03);
-  color: var(--text-secondary);
+  color: rgb(11 31 102 / 0.72);
 }
 
 .current {
-  color: var(--text-primary);
+  color: #0b1f66;
 }

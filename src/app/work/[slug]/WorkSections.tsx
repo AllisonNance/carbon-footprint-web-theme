@@ -7,9 +7,12 @@ import {
   type ReactNode,
 } from "react";
 import { SectionNav } from "@components/molecules/SectionNav";
+import { StickyCrumb } from "./StickyCrumb";
 import styles from "./page.module.css";
 
-const stickyOffset = 48;
+// No site header on case study pages; the sticky breadcrumb bar (56px,
+// see .crumbSlot in page.module.css) takes its place at the top.
+const stickyOffset = 56;
 
 interface SectionItem {
   key: string;
@@ -22,9 +25,18 @@ interface WorkSectionsProps {
   hero: ReactNode;
   sections: SectionItem[];
   children: ReactNode;
+  /** Shown after the sections, full width (e.g. More Work). Inside the
+   *  layout so the sticky breadcrumb stays put while it's on screen. */
+  after?: ReactNode;
 }
 
-export function WorkSections({ breadcrumb, hero, sections, children }: WorkSectionsProps) {
+export function WorkSections({
+  breadcrumb,
+  hero,
+  sections,
+  children,
+  after,
+}: WorkSectionsProps) {
   const navItems = sections.map((s) => ({
     label: s.navLabel,
     target: s.target,
@@ -70,7 +82,7 @@ export function WorkSections({ breadcrumb, hero, sections, children }: WorkSecti
 
   return (
     <div className={styles.sectionLayout}>
-      {breadcrumb && <div className={styles.crumbSlot}>{breadcrumb}</div>}
+      {breadcrumb && <StickyCrumb>{breadcrumb}</StickyCrumb>}
       <div className={styles.heroSlot}>{hero}</div>
 
       <div className={styles.navSlot}>
@@ -83,6 +95,7 @@ export function WorkSections({ breadcrumb, hero, sections, children }: WorkSecti
       </div>
 
       <div className={styles.sections}>{children}</div>
+      {after && <div className={styles.afterSlot}>{after}</div>}
     </div>
   );
 }

@@ -32,14 +32,30 @@ export interface SiteHeaderProps {
   linkedinUrl?: string;
 }
 
+/** In-page links to the home page's sections. */
+const SECTION_LINKS: NavItem[] = [
+  { label: "Work", href: "/#work" },
+  { label: "Approach", href: "/#approach" },
+  { label: "About", href: "/#about" },
+];
+
 export function SiteHeader({
   brandName = "Allison Nance",
   navItems,
   email,
   linkedinUrl,
 }: SiteHeaderProps) {
-  const links: NavItem[] = navItems ?? [
-    { label: "GitHub", href: "https://github.com/AllisonNance", external: true },
+  // Home page sections come first, ahead of any external links. "/#…"
+  // so they also work from case study pages.
+  const links: NavItem[] = [
+    ...SECTION_LINKS,
+    ...(navItems ?? [
+      {
+        label: "GitHub",
+        href: "https://github.com/AllisonNance",
+        external: true,
+      },
+    ]),
   ];
 
   const contactEmail = email ?? "allison@availta.com";

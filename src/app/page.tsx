@@ -71,6 +71,47 @@ function buildCardMediaElement(media: CardMedia | undefined): React.ReactNode {
   return undefined;
 }
 
+/** The Approach section's three principles, in order (the card shades
+ *  step from light to dark blue across them). */
+/** The About section's two list columns, beside the intro text. */
+const ABOUT_LISTS = [
+  {
+    label: "Practice",
+    items: [
+      "Experience strategy",
+      "Design systems",
+      "Systems thinking",
+      "Research & discovery",
+      "AI prototyping",
+    ],
+  },
+  {
+    label: "Experience",
+    items: [
+      "Enterprise software",
+      "Technical audiences",
+      "Government",
+      "Web",
+      "Product",
+    ],
+  },
+];
+
+const APPROACH_PRINCIPLES = [
+  {
+    title: "Follow the problem upstream.",
+    body: "Trace friction back to the decisions, dependencies, and structures that created it.",
+  },
+  {
+    title: "Design for human judgment.",
+    body: "Give people the information, context, and control they need to make informed decisions.",
+  },
+  {
+    title: "Make the right thing easy.",
+    body: "Build expertise into the system so good decisions become easier to repeat at scale.",
+  },
+];
+
 /** Revalidate every 60 seconds so Sanity edits appear quickly. */
 export const revalidate = 60;
 
@@ -115,7 +156,11 @@ export default async function HomePage() {
       </section>
 
       {featuredWork.length > 0 && (
-        <PortfolioItemGrid aria-label="Selected work">
+        <PortfolioItemGrid
+          id="work"
+          className={styles.anchor}
+          aria-label="Selected work"
+        >
           {featuredWork.map((item) => {
             const mediaElement = buildCardMediaElement(item.cardMedia?.[0]);
             const mobileMediaElement = buildCardMediaElement(
@@ -153,6 +198,99 @@ export default async function HomePage() {
           })}
         </PortfolioItemGrid>
       )}
+
+      <section
+        id="approach"
+        className={`${styles.approach} ${styles.anchor}`}
+        aria-labelledby="approach-title"
+      >
+        <h2 id="approach-title" className={styles.approachTitle}>
+          Approach
+        </h2>
+        <p className={styles.approachLede}>
+          Three principles that guide the way I think.
+        </p>
+
+        <ul className={styles.approachCards}>
+          {APPROACH_PRINCIPLES.map((principle) => (
+            <li key={principle.title} className={styles.approachCard}>
+              <h3 className={styles.approachCardTitle}>{principle.title}</h3>
+              <p className={styles.approachCardBody}>{principle.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        id="about"
+        className={`${styles.about} ${styles.anchor}`}
+        aria-labelledby="about-title"
+      >
+        <div className={styles.aboutRow}>
+          <div className={styles.aboutIntro}>
+            <h2 id="about-title" className={styles.aboutTitle}>
+              About
+            </h2>
+            <p className={styles.aboutLede}>
+              I find my way through complicated problems by understanding how
+              people, information, and technology depend on one another.
+            </p>
+            <p className={styles.aboutText}>
+              I’m particularly interested in the evolving relationship between
+              humans and technology. As our systems become increasingly
+              capable, I think one of the most important questions in design is
+              deciding which responsibilities we should give them and which we
+              should keep for ourselves.
+            </p>
+            <p className={styles.aboutText}>
+              Lately, I’ve been exploring that question through AI-assisted
+              development, interactive prototyping, and reflecting on
+              human-computer interaction history.
+            </p>
+          </div>
+
+          <div className={styles.aboutLists}>
+            {ABOUT_LISTS.map((list) => (
+              <div key={list.label} className={styles.aboutColumn}>
+                <h3 className={styles.aboutLabel}>{list.label}</h3>
+                <ul className={styles.aboutList}>
+                  {list.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.reading}>
+          <h3 className={styles.aboutLabel}>What I’m reading</h3>
+          <figure className={styles.readingBook}>
+            <img
+              className={styles.readingCover}
+              src="/images/dream-machine-cover.jpg"
+              alt="Cover of The Dream Machine by M. Mitchell Waldrop"
+              width={676}
+              height={1000}
+            />
+            <div className={styles.readingText}>
+              <p className={styles.readingTitle}>The Dream Machine</p>
+              <p className={styles.readingAuthor}>M. Mitchell Waldrop</p>
+              <blockquote className={styles.readingQuote}>
+                <p>
+                  “The real significance of computing was to be found not in
+                  this gadget or that gadget, but in how the technology was
+                  woven into the fabric of human life — how computers could
+                  change the way people thought, the way they created, the way
+                  they communicated, the way they worked together, the way they
+                  organized themselves, even the way they apportioned power and
+                  responsibility.”
+                </p>
+              </blockquote>
+            </div>
+          </figure>
+        </div>
+      </section>
     </PageLayout>
   );
 }

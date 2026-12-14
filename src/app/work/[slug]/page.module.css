@@ -19,7 +19,8 @@
     grid-template-areas:
       "crumb crumb crumb"
       "hero hero hero"
-      ". content nav";
+      ". content nav"
+      "after after after";
     column-gap: var(--spacing-07);
     row-gap: var(--spacing-09);
     align-items: start;
@@ -34,17 +35,56 @@
   min-inline-size: 0;
 }
 
+/* More Work: full width below everything else, still inside the layout
+   so the sticky breadcrumb stays at the top while it's on screen. */
+.afterSlot {
+  grid-area: after;
+  min-inline-size: 0;
+}
+
 /* Breadcrumb: sits just above the title, lined up with its left edge
    (the featured image's left edge). */
 .crumbSlot {
   grid-area: crumb;
+  box-sizing: border-box;
   inline-size: 100%;
   max-inline-size: 75rem; /* hero width */
   margin-inline: auto;
   min-inline-size: 0;
-  /* 56px below the breadcrumb: 24px + 32px, adjusted for the layout's
-     48px row gap. */
-  margin-block-end: calc(var(--spacing-06) + var(--spacing-07) - var(--spacing-09));
+  /* Sticky bar at the top of the window (there's no site header here):
+     16px + 24px line + 16px = 56px, matching WorkSections' stickyOffset.
+     The page background runs edge to edge behind it so content scrolls
+     out of sight underneath. */
+  position: sticky;
+  z-index: 10;
+  inset-block-start: 0;
+  padding-block: var(--spacing-05);
+  /* Cancel the bar's padding so the breadcrumb sits where it did. */
+  margin-block-start: calc(-1 * var(--spacing-05));
+  /* 56px below the breadcrumb: 24px + 32px, less the bar's 16px bottom
+     padding, adjusted for the layout's 48px row gap. */
+  margin-block-end: calc(
+    var(--spacing-06) + var(--spacing-07) - var(--spacing-05) - var(--spacing-09)
+  );
+}
+
+/* Once stuck (StickyCrumb.tsx): page background edge to edge so content
+   scrolls out of sight underneath, and a full-width 1px bottom rule
+   matching the home page header's border. At rest it's just the
+   breadcrumb, sitting at the top of the content. */
+.crumbStuck {
+  background-color: var(--background);
+  box-shadow: 0 0 0 100vmax var(--background);
+  clip-path: inset(0 -100vmax -1px); /* -1px: room for the rule below */
+}
+
+.crumbStuck::after {
+  content: "";
+  position: absolute;
+  inset-inline: -100vmax;
+  inset-block-end: -1px;
+  border-block-end: 1px solid var(--border-subtle-01);
+  pointer-events: none;
 }
 
 /* Password page: no featured image, so the breadcrumb stays on the
@@ -84,12 +124,15 @@
   padding-block-start: 0;
 }
 
+/* Mono caps, like the About section's column labels. */
 .sectionLabel {
-  margin: 0 0 var(--spacing-03);
+  margin: 0 0 var(--spacing-05);
   font-family: var(--font-family-mono);
-  font-size: 1.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--taupe-90);
+  color: #0b1f66;
 }
 
 /* ---------- Large image callouts -------------------------------------

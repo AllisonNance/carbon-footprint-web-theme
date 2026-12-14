@@ -40,7 +40,7 @@
   padding: var(--spacing-03) var(--spacing-05);
   margin-inline-start: -2px; /* overlap the list border */
   border-inline-start: 2px solid transparent;
-  color: var(--taupe-90);
+  color: rgb(11 31 102 / 0.72);
   text-decoration: none;
   font-family: var(--font-family-mono);
   font-size: 0.875rem;
@@ -51,7 +51,7 @@
 }
 
 .link:hover {
-  color: var(--text-primary);
+  color: #0b1f66;
 }
 
 .link:focus-visible {
@@ -60,8 +60,8 @@
 }
 
 .linkActive {
-  color: var(--text-primary);
-  border-inline-start-color: var(--taupe-80);
+  color: #0b1f66;
+  border-inline-start-color: #0b1f66;
   font-weight: var(--font-weight-semibold);
 }
 
@@ -104,7 +104,7 @@
   align-items: center;
   flex: 0 0 auto;
   padding: var(--spacing-05) var(--spacing-05);
-  color: var(--taupe-90);
+  color: rgb(11 31 102 / 0.72);
   text-decoration: none;
   font-family: var(--font-family-mono);
   font-size: 0.875rem;
@@ -116,10 +116,10 @@
 }
 
 .mobileLink:hover {
-  color: var(--text-primary);
+  color: #0b1f66;
 }
 
 .mobileLinkActive {
-  color: var(--text-primary);
-  border-block-end-color: var(--taupe-80);
+  color: #0b1f66;
+  border-block-end-color: #0b1f66;
 }
