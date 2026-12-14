@@ -15,7 +15,11 @@
   --font-family-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   /* Noto Sans stands in for the serif too, so headings match everywhere. */
   --font-family-serif: "Noto Sans Variable", "Helvetica Neue", Arial, sans-serif;
-  --font-family-mono: "IBM Plex Mono", "Menlo", "DejaVu Sans Mono",
+  /* "Mono" is the label style (nav, eyebrows, small caps labels); it's
+   * set in Noto Sans so the site uses one family. Real code uses
+   * --font-family-code below. */
+  --font-family-mono: "Noto Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-family-code: "IBM Plex Mono", "Menlo", "DejaVu Sans Mono",
     "Bitstream Vera Sans Mono", Courier, monospace;
   --font-family-display: "Noto Sans Variable", "Helvetica Neue", Arial, sans-serif;
 
