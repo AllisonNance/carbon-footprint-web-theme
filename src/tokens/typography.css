@@ -13,11 +13,11 @@
 :root {
   /* Font stacks */
   --font-family-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
-  /* Archivo stands in for the serif too, so headings match everywhere. */
-  --font-family-serif: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  /* Noto Sans stands in for the serif too, so headings match everywhere. */
+  --font-family-serif: "Noto Sans Variable", "Helvetica Neue", Arial, sans-serif;
   --font-family-mono: "IBM Plex Mono", "Menlo", "DejaVu Sans Mono",
     "Bitstream Vera Sans Mono", Courier, monospace;
-  --font-family-display: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-family-display: "Noto Sans Variable", "Helvetica Neue", Arial, sans-serif;
 
   /* Weights */
   --font-weight-light: 300;

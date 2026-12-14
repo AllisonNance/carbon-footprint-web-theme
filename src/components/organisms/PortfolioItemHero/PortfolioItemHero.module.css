@@ -2,7 +2,7 @@
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
-  /* Navy ink and Archivo display type, as on the home page. */
+  /* Navy ink and Noto Sans display type, as on the home page. */
   --hero-ink: #0b1f66;
   color: var(--hero-ink);
 }
@@ -79,7 +79,7 @@
 .heading {
   margin: 0;
   color: inherit;
-  font-family: var(--font-family-display); /* Archivo */
+  font-family: var(--font-family-display); /* Noto Sans */
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   font-weight: 600;
   line-height: 0.98;

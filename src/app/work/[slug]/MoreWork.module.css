@@ -15,7 +15,7 @@
 .title {
   margin: 0;
   color: inherit;
-  font-family: var(--font-family-display); /* Archivo */
+  font-family: var(--font-family-display); /* Noto Sans */
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 600;
   line-height: 0.95;

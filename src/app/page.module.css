@@ -29,7 +29,7 @@
 .heroName {
   margin: 0;
   color: inherit;
-  font-family: var(--font-family-display); /* Archivo */
+  font-family: var(--font-family-display); /* Noto Sans */
   /* Sized to keep "Allison Nance" on one line at every width. */
   font-size: clamp(3rem, 12.5vw, 11.5rem);
   white-space: nowrap;
@@ -64,7 +64,7 @@
   margin: 0;
   color: inherit;
   max-width: 19em;
-  font-family: var(--font-family-display); /* Archivo */
+  font-family: var(--font-family-display); /* Noto Sans */
   font-size: clamp(1.75rem, 3.4vw, 3rem);
   font-weight: 400;
   line-height: 1.04;
@@ -173,7 +173,7 @@
 .approachTitle {
   margin: 0;
   color: inherit;
-  font-family: var(--font-family-display); /* Archivo */
+  font-family: var(--font-family-display); /* Noto Sans */
   font-size: clamp(3.5rem, 9vw, 8rem);
   font-weight: 600;
   line-height: 0.9;
@@ -229,7 +229,7 @@
   margin: 0;
   max-width: 11em;
   color: inherit;
-  font-family: var(--font-family-display); /* Archivo */
+  font-family: var(--font-family-display); /* Noto Sans */
   font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: 600;
   line-height: 1;
@@ -296,7 +296,7 @@
 .aboutTitle {
   margin: 0;
   color: inherit;
-  font-family: var(--font-family-display); /* Archivo */
+  font-family: var(--font-family-display); /* Noto Sans */
   font-size: clamp(3.5rem, 9vw, 8rem);
   font-weight: 600;
   line-height: 0.9;

@@ -7,7 +7,7 @@
  */
 
 .prose {
-  /* Navy ink and Archivo headings, as on the home page. */
+  /* Navy ink and Noto Sans headings, as on the home page. */
   --prose-ink: #0b1f66;
   color: var(--prose-ink);
   max-inline-size: 65ch;

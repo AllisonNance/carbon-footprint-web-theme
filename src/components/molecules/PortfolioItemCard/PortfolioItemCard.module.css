@@ -195,7 +195,7 @@
 
 /* ---------- Title -------------------------------------------------- */
 
-/* Archivo, set tight like the hero, Approach and About headings. */
+/* Noto Sans, set tight like the hero, Approach and About headings. */
 .title {
   margin: 0 0 var(--spacing-05) 0;
   color: var(--card-ink);
