@@ -48,7 +48,8 @@
   grid-area: crumb;
   box-sizing: border-box;
   inline-size: 100%;
-  max-inline-size: 75rem; /* hero width */
+  /* Lined up with the centered 600px title block below it. */
+  max-inline-size: 37.5rem;
   margin-inline: auto;
   min-inline-size: 0;
   /* Sticky bar at the top of the window (there's no site header here):
@@ -85,12 +86,6 @@
   inset-block-end: -1px;
   border-block-end: 1px solid var(--border-subtle-01);
   pointer-events: none;
-}
-
-/* Password page: no featured image, so the breadcrumb stays on the
-   centered 600px title column. */
-.crumbSlotNarrow {
-  max-inline-size: 37.5rem;
 }
 
 /* Mobile: flatten so the sticky strip's containing block is the whole layout. */

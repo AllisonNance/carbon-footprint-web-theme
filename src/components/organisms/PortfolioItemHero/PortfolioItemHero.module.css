@@ -41,8 +41,10 @@
   min-inline-size: 0;
 }
 
+/* Title block (600px) centered above the featured image; text stays
+ * left-aligned. */
 .wide .content {
-  margin-inline: 0;
+  margin-inline: auto;
 }
 
 .accent {
@@ -64,7 +66,7 @@
   .wide .top {
     flex-direction: row;
     align-items: flex-end;
-    justify-content: space-between;
+    justify-content: center;
     gap: var(--spacing-07);
   }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TrafficCone } from "@carbon/icons-react";
+import { ArrowDown, TrafficCone } from "@carbon/icons-react";
 import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import { siteSettingsQuery } from "@/sanity/lib/queries";
@@ -153,6 +153,10 @@ export default async function HomePage() {
             height={75}
           />
         </div>
+        <a href="#work" className={styles.heroButton}>
+          Work
+          <ArrowDown size={20} aria-hidden="true" />
+        </a>
       </section>
 
       {featuredWork.length > 0 && (

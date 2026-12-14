@@ -164,7 +164,7 @@ export default async function PortfolioItemPage({
     return (
       <PageLayout hideDefaultHeader footer={footer}>
         <div className={styles.sectionLayout}>
-          <StickyCrumb narrow>{breadcrumb}</StickyCrumb>
+          <StickyCrumb>{breadcrumb}</StickyCrumb>
           <div className={styles.heroSlot}>
             <PortfolioItemHero heading={item.title} />
             <PasswordGate slug={item.slug} />

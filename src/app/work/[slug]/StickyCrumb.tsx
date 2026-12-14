@@ -8,14 +8,7 @@ import styles from "./page.module.css";
  * content and sticks to the top of the window once scrolled past; only
  * while stuck does it get its full-width background and bottom rule.
  */
-export function StickyCrumb({
-  children,
-  narrow = false,
-}: {
-  children: ReactNode;
-  /** Password page: keep it on the 600px title column. */
-  narrow?: boolean;
-}) {
+export function StickyCrumb({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [stuck, setStuck] = useState(false);
 
@@ -38,11 +31,7 @@ export function StickyCrumb({
   return (
     <div
       ref={ref}
-      className={[
-        styles.crumbSlot,
-        narrow ? styles.crumbSlotNarrow : "",
-        stuck ? styles.crumbStuck : "",
-      ]
+      className={[styles.crumbSlot, stuck ? styles.crumbStuck : ""]
         .filter(Boolean)
         .join(" ")}
     >

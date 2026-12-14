@@ -13,7 +13,9 @@
   width: 100%;
   /* Pull the band up to meet the site header (the page leaves 96px). */
   margin-block-start: -6rem;
-  padding-block: calc(6rem + var(--spacing-10)) var(--spacing-12);
+  /* Roomy band: 16rem (256px) of blue above the name and below the
+   * subtitle. Phones get their own, tighter padding below. */
+  padding-block: 16rem;
   color: var(--hero-ink);
   background-color: var(--hero-bg);
   box-shadow: 0 0 0 100vmax var(--hero-bg);
@@ -70,6 +72,48 @@
 }
 
 /* Desktop: the name stays on one line. */
+/* "Work" button under the subtitle, jumping down to the portfolio. */
+.heroButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-04);
+  justify-self: start;
+  margin-block-start: var(--spacing-09);
+  padding: var(--spacing-05) var(--spacing-06);
+  color: var(--hero-bg);
+  background-color: var(--hero-ink);
+  font-family: var(--font-family-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.heroButton svg {
+  transition: transform 160ms ease;
+}
+
+.heroButton:hover {
+  background-color: #16308c;
+}
+
+.heroButton:hover svg {
+  transform: translateY(2px);
+}
+
+.heroButton:focus-visible {
+  outline: 2px solid var(--hero-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroButton svg {
+    transition: none;
+  }
+}
+
 .heroBreak {
   display: none;
 }
@@ -77,10 +121,10 @@
 /* Phones: portrait first, left-aligned, then the name stacked on two
  * lines so it can be larger, then the subtitle. */
 @media (max-width: 41.99rem) {
-  /* Tighter band on phones: 32px above the portrait, 48px below the
+  /* Tighter band on phones: 48px above the portrait, 64px below the
    * subtitle. */
   .hero {
-    padding-block: var(--spacing-07) var(--spacing-09);
+    padding-block: var(--spacing-09) var(--spacing-10);
   }
 
   .heroBreak {
