@@ -97,8 +97,7 @@ export const PortfolioItemCard = forwardRef<
         )}
       </div>
 
-      {/* Text column. `display: contents` on linked cards, so it only
-       *  shapes the layout of unlinked cards (image left, text right). */}
+      {/* Text column: left of the image from 66rem up, below it on smaller screens. */}
       <div className={styles.body}>
         <h3 className={`${styles.title} type-heading-03`}>
           {href ? <span className={styles.titleLink}>{title}</span> : title}
@@ -150,7 +149,7 @@ export const PortfolioItemCard = forwardRef<
       ref={ref}
       className={classes}
       data-cursor-label={hoverLabel}
-      // No link yet: the cursor label shows light purple instead of pink.
+      // No link yet: the cursor label shows navy instead of light blue.
       data-cursor-tone="purple"
       {...rest}
     >

@@ -7,9 +7,6 @@ import {
   PortfolioItemCard,
   PortfolioItemGrid,
 } from "@components/molecules/PortfolioItemCard";
-import { AwayMessage } from "@components/molecules/AwayMessage";
-import { ThemeReveal } from "@components/molecules/ThemeReveal";
-import { PageTitleBlock } from "@components/organisms/PageTitleBlock";
 import { getSiteChrome } from "@/lib/getSiteChrome";
 import { PageLayout } from "@components/templates/PageLayout";
 import styles from "./page.module.css";
@@ -49,10 +46,6 @@ interface FeaturedWorkItem {
 interface SiteSettings {
   pageHeading?: string;
   pageDescription?: string;
-  profileImage?: {
-    asset?: { _ref: string; url: string };
-    alt?: string;
-  };
   featuredWork?: FeaturedWorkItem[];
 }
 
@@ -97,35 +90,29 @@ export default async function HomePage() {
 
   return (
     <PageLayout hideDefaultHeader header={header} footer={footer}>
-      <div className={styles.heroRow}>
-        {/* Moving the mouse over the hero reveals the dark theme around it. */}
-        <ThemeReveal>
-          <PageTitleBlock
-            heading={
-              <>
-                I&apos;m Allison,
-                <br /> a <em>product designer</em> and <em>systems</em>{" "}
-                <em>thinker</em>.
-              </>
-            }
-            status={<AwayMessage />}
-            tags={["Systems", "Strategy", "Scale"]}
-            image={
-              settings?.profileImage?.asset ? (
-                <img
-                  // 2x the 75px display width; height follows the image.
-                  src={urlFor(settings.profileImage)
-                    .width(150)
-                    .quality(80)
-                    .auto("format")
-                    .url()}
-                  alt={settings.profileImage.alt || ""}
-                />
-              ) : undefined
-            }
+      {/* Full-width light blue band: the name in large display type, the
+       *  subtitle below it and a small portrait. */}
+      <section className={styles.hero} aria-labelledby="hero-name">
+        <h1 id="hero-name" className={styles.heroName}>
+          Allison{" "}
+          {/* Stacks the name on phones so it can be set larger. */}
+          <br className={styles.heroBreak} />
+          Nance
+        </h1>
+        <div className={styles.heroBottom}>
+          <p className={styles.heroLede}>
+            A product designer and systems thinker with a humanist approach to
+            technology.
+          </p>
+          <img
+            className={styles.heroPortrait}
+            src="/images/allison-portrait.png"
+            alt=""
+            width={75}
+            height={75}
           />
-        </ThemeReveal>
-      </div>
+        </div>
+      </section>
 
       {featuredWork.length > 0 && (
         <PortfolioItemGrid aria-label="Selected work">

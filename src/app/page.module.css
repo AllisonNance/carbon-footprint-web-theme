@@ -1,14 +1,107 @@
-/* Hero: title block */
-.heroRow {
+/* ---------- Hero ---------------------------------------------------- */
+
+/* Light blue band that runs the full width of the window. The spread
+ * shadow paints past the content column; clip-path keeps it from
+ * bleeding above or below. */
+.hero {
+  --hero-bg: #dbe7ff;
+  --hero-ink: #0b1f66;
+
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-07);
   max-width: 75rem; /* 1200px */
   margin-inline: auto;
   width: 100%;
+  /* Pull the band up to meet the site header (the page leaves 96px). */
+  margin-block-start: -6rem;
+  padding-block: calc(6rem + var(--spacing-10)) var(--spacing-12);
+  color: var(--hero-ink);
+  background-color: var(--hero-bg);
+  box-shadow: 0 0 0 100vmax var(--hero-bg);
+  clip-path: inset(0 -100vmax);
+  /* One column as wide as the name, so the row below can end where the
+   * name ends. */
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
 }
 
-.ctaPreFooter {
-  margin-block-start: var(--spacing-09);
+.heroName {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-family-display); /* Archivo */
+  /* Sized to keep "Allison Nance" on one line at every width. */
+  font-size: clamp(3rem, 12.5vw, 11.5rem);
+  white-space: nowrap;
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  /* The tight tracking pulls the first letter left; nudge it back. */
+  margin-inline-start: -0.04em;
+}
+
+/* Subtitle on the left; portrait on the right, its right edge lined up
+ * with the end of the name and its bottom with the subtitle's last line. */
+.heroBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-06);
+  /* Take the name's width without widening the column itself. */
+  inline-size: 0;
+  min-inline-size: 100%;
+  margin-block-start: var(--spacing-07);
+}
+
+.heroPortrait {
+  flex: 0 0 auto;
+  display: block;
+  inline-size: 75px;
+  block-size: 75px;
+}
+
+.heroLede {
+  margin: 0;
+  color: inherit;
+  max-width: 19em;
+  font-family: var(--font-family-display); /* Archivo */
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+/* Desktop: the name stays on one line. */
+.heroBreak {
+  display: none;
+}
+
+/* Phones: portrait first, left-aligned, then the name stacked on two
+ * lines so it can be larger, then the subtitle. */
+@media (max-width: 41.99rem) {
+  /* Tighter band on phones: 32px above the portrait, 48px below the
+   * subtitle. */
+  .hero {
+    padding-block: var(--spacing-07) var(--spacing-09);
+  }
+
+  .heroBreak {
+    display: inline;
+  }
+
+  .heroName {
+    font-size: 31vw; /* "Allison" fills the width */
+    line-height: 0.88;
+  }
+
+  .heroBottom {
+    display: contents;
+  }
+
+  .heroPortrait {
+    order: -1;
+    margin-block-end: var(--spacing-07);
+  }
+
+  .heroLede {
+    margin-block-start: var(--spacing-07);
+  }
 }

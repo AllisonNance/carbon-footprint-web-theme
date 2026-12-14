@@ -1,17 +1,54 @@
-/* SiteCursor — global arrow cursor replacement.
+/* SiteCursor — pixel-art system cursors plus the portfolio card label.
  *
- * The arrow's tip is its top-left corner, so it sits exactly on the
- * pointer position (no centering offset).
- *
- * .hideNativeCursor is toggled on <html> once a desktop mouse is
- * confirmed; !important beats the UA stylesheet's `cursor: pointer`
- * on links/buttons regardless of selector specificity.
+ * .pixelCursors is toggled on <html> once a desktop mouse is confirmed
+ * (never in the Sanity Studio). It swaps the system cursors for 2x
+ * pixel-art ones drawn on a 1px grid: an arrow by default, a pointing
+ * hand over links and buttons, and an I-beam over text fields. The
+ * SVGs are generated (black ink, white fill or halo) so they show on
+ * light and dark backgrounds. !important beats component rules such as
+ * `cursor: pointer`; each falls back to the matching native cursor.
  */
 
-.hideNativeCursor,
-.hideNativeCursor * {
-  cursor: none !important;
+.pixelCursors {
+  --pixel-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='34' viewBox='0 0 10 17' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='1' width='2' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='2' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='3' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='3' width='2' height='1' fill='%23fff'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='4' width='3' height='1' fill='%23fff'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='5' width='4' height='1' fill='%23fff'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='6' width='5' height='1' fill='%23fff'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='7' width='6' height='1' fill='%23fff'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='8' width='7' height='1' fill='%23fff'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='9' width='8' height='1' fill='%23fff'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='10' width='5' height='1' fill='%23fff'/%3E%3Crect x='6' y='10' width='4' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='11' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='11' width='2' height='1' fill='%23fff'/%3E%3Crect x='3' y='11' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='11' width='2' height='1' fill='%23fff'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='12' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='12' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='12' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='12' width='2' height='1' fill='%23fff'/%3E%3Crect x='7' y='12' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='13' width='2' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='13' width='2' height='1' fill='%23fff'/%3E%3Crect x='7' y='13' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='14' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='14' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='6' y='14' width='2' height='1' fill='%23fff'/%3E%3Crect x='8' y='14' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='15' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='6' y='15' width='2' height='1' fill='%23fff'/%3E%3Crect x='8' y='15' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='6' y='16' width='2' height='1' fill='%231a1a1a'/%3E%3C/svg%3E");
+  --pixel-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='34' viewBox='0 0 16 17' shape-rendering='crispEdges'%3E%3Crect x='5' y='0' width='2' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='1' width='2' height='1' fill='%23fff'/%3E%3Crect x='7' y='1' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='2' width='2' height='1' fill='%23fff'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='3' width='2' height='1' fill='%23fff'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='4' width='2' height='1' fill='%23fff'/%3E%3Crect x='7' y='4' width='3' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='5' width='2' height='1' fill='%23fff'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='8' y='5' width='2' height='1' fill='%23fff'/%3E%3Crect x='10' y='5' width='3' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='6' width='2' height='1' fill='%23fff'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='8' y='6' width='2' height='1' fill='%23fff'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='11' y='6' width='2' height='1' fill='%23fff'/%3E%3Crect x='13' y='6' width='2' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='7' width='2' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%23fff'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='8' y='7' width='2' height='1' fill='%23fff'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='11' y='7' width='2' height='1' fill='%23fff'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%23fff'/%3E%3Crect x='15' y='7' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='8' width='2' height='1' fill='%23fff'/%3E%3Crect x='3' y='8' width='2' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='8' width='8' height='1' fill='%23fff'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%23fff'/%3E%3Crect x='15' y='8' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='9' width='3' height='1' fill='%23fff'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='9' width='10' height='1' fill='%23fff'/%3E%3Crect x='15' y='9' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='2' y='10' width='2' height='1' fill='%23fff'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='10' width='10' height='1' fill='%23fff'/%3E%3Crect x='15' y='10' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='3' y='11' width='12' height='1' fill='%23fff'/%3E%3Crect x='15' y='11' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='2' y='12' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='3' y='12' width='11' height='1' fill='%23fff'/%3E%3Crect x='14' y='12' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='13' width='10' height='1' fill='%23fff'/%3E%3Crect x='14' y='13' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='3' y='14' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='14' width='9' height='1' fill='%23fff'/%3E%3Crect x='13' y='14' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='15' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='15' width='8' height='1' fill='%23fff'/%3E%3Crect x='13' y='15' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='16' width='10' height='1' fill='%231a1a1a'/%3E%3C/svg%3E");
+  --pixel-ibeam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='34' viewBox='0 0 9 17' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='9' height='1' fill='%23fff'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%23fff'/%3E%3Crect x='1' y='1' width='3' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%23fff'/%3E%3Crect x='5' y='1' width='3' height='1' fill='%231a1a1a'/%3E%3Crect x='8' y='1' width='1' height='1' fill='%23fff'/%3E%3Crect x='0' y='2' width='4' height='1' fill='%23fff'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='2' width='4' height='1' fill='%23fff'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='11' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='12' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%23fff'/%3E%3Crect x='0' y='14' width='4' height='1' fill='%23fff'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%231a1a1a'/%3E%3Crect x='5' y='14' width='4' height='1' fill='%23fff'/%3E%3Crect x='0' y='15' width='1' height='1' fill='%23fff'/%3E%3Crect x='1' y='15' width='3' height='1' fill='%231a1a1a'/%3E%3Crect x='4' y='15' width='1' height='1' fill='%23fff'/%3E%3Crect x='5' y='15' width='3' height='1' fill='%231a1a1a'/%3E%3Crect x='8' y='15' width='1' height='1' fill='%23fff'/%3E%3Crect x='0' y='16' width='9' height='1' fill='%23fff'/%3E%3C/svg%3E");
 }
+
+.pixelCursors,
+.pixelCursors * {
+  cursor: var(--pixel-arrow) 1 1, auto !important;
+}
+
+/* Linked portfolio cards are <a href>, so they get the hand; a card
+ * without a link keeps the arrow so it doesn't read as clickable. */
+.pixelCursors :is(
+    a[href],
+    button,
+    [role="button"],
+    summary,
+    label,
+    select
+  ),
+.pixelCursors :is(a[href], button, [role="button"], summary, label) * {
+  cursor: var(--pixel-hand) 11 1, pointer !important;
+}
+
+.pixelCursors
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]),
+    textarea,
+    [contenteditable="true"]
+  ) {
+  cursor: var(--pixel-ibeam) 9 17, text !important;
+}
+
+.pixelCursors :is(button, input, [role="button"]):disabled,
+.pixelCursors [aria-disabled="true"] {
+  cursor: not-allowed !important;
+}
+
+/* ---------- Hover label (portfolio cards) --------------------------- */
 
 .cursor {
   position: fixed;
@@ -22,81 +59,28 @@
   pointer-events: none;
 }
 
-/* 1px white outline around the arrow so it stays visible on dark or
- * busy backgrounds. A border can't follow a clip-path, so the outline
- * is drawn by drop-shadows on this wrapper, which trace the clipped
- * shape of the arrow inside it. */
-.dotOutline {
-  display: flex;
-  flex: 0 0 auto;
-  filter:
-    drop-shadow(1px 0 0 var(--white, #fff))
-    drop-shadow(-1px 0 0 var(--white, #fff))
-    drop-shadow(0 1px 0 var(--white, #fff))
-    drop-shadow(0 -1px 0 var(--white, #fff));
-}
-
-.dot {
-  flex: 0 0 auto;
-  background-color: var(--taupe-90);
-  /* Arrow traced from the design: tip at top-left, notched tail. */
-  clip-path: polygon(
-    0% 0%,
-    100% 60.85%,
-    68% 74.07%,
-    42% 62.17%,
-    43.33% 84.13%,
-    5% 100%
-  );
-  transition:
-    width var(--motion-duration-fast, 120ms) ease-out,
-    height var(--motion-duration-fast, 120ms) ease-out;
-}
-
-/* Faint, fading snapshots of recent cursor positions — only present
- * while the cursor is actively moving (see SiteCursor.tsx). */
-.trailDot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9998;
-  background-color: var(--taupe-90);
-  /* Arrow traced from the design: tip at top-left, notched tail. */
-  clip-path: polygon(
-    0% 0%,
-    100% 60.85%,
-    68% 74.07%,
-    42% 62.17%,
-    43.33% 84.13%,
-    5% 100%
-  );
-  pointer-events: none;
-  transition:
-    opacity var(--motion-duration-slow, 320ms) ease-out,
-    width var(--motion-duration-slow, 320ms) ease-out,
-    height var(--motion-duration-slow, 320ms) ease-out;
-}
-
 .label {
-  /* Sits to the right of the arrow, vertically centered on it, so the
-   * arrow's tip stays exactly on the pointer. */
+  /* Just right of the pixel hand (32x34px from the pointer's tip),
+   * vertically centered on it. */
   position: absolute;
-  inset-inline-start: calc(100% + var(--spacing-03));
-  inset-block-start: 50%;
+  inset-inline-start: 1.75rem; /* 28px */
+  inset-block-start: 1rem; /* 16px */
   translate: 0 -50%;
   white-space: nowrap;
   padding: var(--spacing-02) var(--spacing-04);
-  /* Light pink on linked cards, light purple (.labelPurple) on cards
-   * without a link; taupe-100 text is 5.3:1 / 4.6:1. */
-  background-color: #ffe0f0;
-  border: 1px solid var(--taupe-100);
+  /* Very light blue, a clear step lighter than the hero's #dbe7ff, with
+   * navy text on linked cards (14.6:1); reversed to navy with light blue
+   * text on cards without a link. */
+  background-color: #f0f5ff;
+  border: 1px solid #0b1f66;
   border-radius: 999px;
-  color: var(--taupe-100);
+  color: #0b1f66;
   animation: labelIn var(--motion-duration-fast, 120ms) ease-out;
 }
 
 .labelPurple {
-  background-color: #e2d4ff; /* clearly lavender next to the pink; 4.6:1 */
+  background-color: #0b1f66;
+  color: #dbe7ff;
 }
 
 @keyframes labelIn {
@@ -111,28 +95,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot {
-    transition: none;
-  }
-
   .label {
     animation: none;
-  }
-
-  .trailDot {
-    display: none;
   }
 }
 
 /* ---------- Konami Code theme (see src/styles/konami.css) ---------- */
 
-/* Dark pill with light pink text (14.7:1); the white default would put
-   the theme's light purple text at 2.5:1. */
-/* Trail matches the purple arrow (opacity and length set in the TSX). */
-:global([data-konami]) .trailDot {
-  background-color: #c48cff;
-}
-
+/* Dark pill with light pink text (14.7:1). */
 :global([data-konami]) .label {
   background-color: #160b19;
   border-color: #ff4fb3;

@@ -135,17 +135,6 @@ export default async function PortfolioItemPage({
       heading={item.title}
       description={item.excerpt}
       tiles={tiles}
-      accent={
-        item.heroGif?.asset ? (
-          // 2x the 72px slot; animated GIFs stay animated.
-          <img
-            src={urlFor(item.heroGif).width(144).auto("format").url()}
-            alt={item.heroGif.alt || ""}
-            width={72}
-            height={72}
-          />
-        ) : undefined
-      }
       media={
         heroImage ? (
           <img src={heroImage} alt={item.featuredImage?.alt || ""} />

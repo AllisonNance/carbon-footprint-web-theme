@@ -77,44 +77,14 @@
   flex-shrink: 0;
 }
 
-/* AIM away-message style credit: mono, alternating case, pink <3. */
+/* Credit line: Inter, with a light blue heart icon standing in for "love". */
 .credit {
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-sans);
 }
 
 .heart {
-  font-weight: var(--font-weight-semibold);
-  color: #ff5cb8; /* hot pink, readable on the dark footer */
-}
-
-/* Retro 88x31 web badge, left of the Privacy link. */
-.links .badge {
-  display: block;
-  flex: none;
-  inline-size: 88px;
-  block-size: 31px;
-}
-
-/* Konami Code hint, right of the links: gamepad icon + arrow sequence.
- * Icon is green on the dark footer (10:1), hot pink in the Konami theme
- * (6.3:1); the text is the footer's secondary color (10.6:1 / 9.3:1). */
-.cheat {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-03); /* 8px */
-  font-family: var(--font-family-mono);
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.gamepad {
-  flex: none;
-  color: #0fdf4a;
-}
-
-:global([data-konami]) .gamepad {
-  color: #ff4fb3;
+  vertical-align: -0.125em;
+  color: #dbe7ff; /* the light blue of the home hero */
 }
 
 .srOnly {

@@ -20,47 +20,55 @@
   outline-offset: var(--spacing-02);
 }
 
-/* ---------- Unlinked cards: gray box, 50/50 on desktop -------------- */
+/* ---------- Horizontal layout: 50/50 on desktop, image right -------- */
 
-/* Wraps the title, description, tags and meta. Invisible to layout
- * unless the unlinked desktop grid below turns it into a column. */
+/* Wraps the title, description, tags and meta. */
 .body {
-  display: contents;
-}
-
-.cardUnlinked {
-  padding: var(--spacing-07); /* 32px */
-  border: 1px solid var(--border-subtle-00);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-inline-size: 0;
 }
 
 @media (min-width: 66rem) {
-  .cardUnlinked {
+  .card {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto 1fr;
     grid-template-areas:
-      "media eyebrow"
-      "media body";
+      "eyebrow media"
+      "body media";
     column-gap: var(--spacing-07);
     align-items: start;
   }
 
-  .cardUnlinked .eyebrow {
+  .eyebrow {
     grid-area: eyebrow;
   }
 
-  .cardUnlinked .media {
+  .media {
     grid-area: media;
     margin-block-end: 0;
   }
 
-  .cardUnlinked .body {
+  .body {
     grid-area: body;
-    display: flex;
-    flex-direction: column;
     align-self: stretch;
-    min-inline-size: 0;
   }
+
+  /* Unlinked cards flip it: image left, text right. */
+  .cardUnlinked {
+    grid-template-areas:
+      "media eyebrow"
+      "media body";
+  }
+}
+
+/* ---------- Unlinked cards: subtle gray background ------------------ */
+
+.cardUnlinked {
+  padding: var(--spacing-07); /* 32px */
+  background-color: var(--layer-01);
 }
 
 /* ---------- Eyebrow ------------------------------------------------ */
@@ -184,7 +192,8 @@
 .titleLink {
   color: inherit;
   text-decoration: none;
-  background-image: linear-gradient(var(--taupe-100), var(--taupe-100));
+  /* Navy hover underline, matching the cursor label. */
+  background-image: linear-gradient(#0b1f66, #0b1f66);
   background-size: 0 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
@@ -241,6 +250,20 @@
 .grid > * {
   min-inline-size: 0;
   min-block-size: 0;
+}
+
+/* Light gray divider between cards, centered in the gap. */
+.grid > * + * {
+  position: relative;
+}
+
+.grid > * + *::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--spacing-11) / -2);
+  border-block-start: 1px solid var(--border-subtle-00);
+  pointer-events: none;
 }
 
 /* ---------- Konami Code theme (see src/styles/konami.css) ---------- */
