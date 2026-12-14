@@ -17,6 +17,8 @@ export interface SiteFooterProps extends Omit<
   HTMLAttributes<HTMLElement>,
   "children"
 > {
+  /** Site name shown above the tagline, linking home (as in the header). */
+  brandName?: string;
   /** Supporting line. Accepts JSX for inline icons. */
   tagline: ReactNode;
   /** Two inline text links shown below the tagline. */
@@ -39,6 +41,7 @@ export interface SiteFooterProps extends Omit<
 export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(
   function SiteFooter(
     {
+      brandName,
       tagline,
       links,
       badge,
@@ -61,6 +64,11 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(
         <div className={styles.main}>
           <div className={styles.mainInner}>
             <div className={styles.brand}>
+              {brandName && (
+                <a href="/" className={styles.brandName}>
+                  {brandName}
+                </a>
+              )}
               <p className={styles.tagline}>{tagline}</p>
 
               {(badge || afterLinks || (links && links.length > 0)) && (

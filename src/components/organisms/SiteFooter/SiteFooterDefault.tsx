@@ -38,6 +38,7 @@ export function SiteFooterDefault({
 
   return (
     <SiteFooter
+      brandName="Allison Nance"
       tagline={
         <span className={styles.credit}>
           Designed and built with{" "}

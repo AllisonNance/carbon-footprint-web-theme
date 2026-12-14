@@ -53,14 +53,23 @@
   min-width: 0;
 }
 
+/* Site name: same type as the header's (16px semibold Noto Sans), in
+ * white, linking home. */
 .brandName {
+  align-self: flex-start;
   margin: 0;
-  color: var(--text-primary);
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-14, 0.875rem);
+  color: #fff;
+  font-family: var(--font-family-mono); /* Noto Sans, like the header */
+  font-size: 1rem;
   font-weight: var(--font-weight-semibold, 600);
   letter-spacing: 0.1px;
-  line-height: 1.29;
+  line-height: 1.5rem;
+  text-decoration: none;
+}
+
+.brandName:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 .tagline {
