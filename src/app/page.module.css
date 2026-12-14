@@ -245,12 +245,22 @@
 }
 
 @media (min-width: 66rem) {
+  /* Title and description rows are shared across the three cards
+   * (subgrid), so the descriptions start at the same height. */
   .approachCards {
     grid-template-columns: repeat(3, 1fr);
+    /* Roomy title row (at least 14rem), then a description row sized to
+     * the longest description: descriptions sit low in the cards and
+     * still start at the same height as one another. */
+    grid-template-rows: minmax(14rem, auto) auto;
   }
 
   .approachCard {
-    min-block-size: 26rem;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: var(--spacing-09);
+    align-content: start;
   }
 
   .approachCard + .approachCard {

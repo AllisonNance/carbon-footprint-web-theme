@@ -99,16 +99,16 @@ const ABOUT_LISTS = [
 
 const APPROACH_PRINCIPLES = [
   {
-    title: "Follow the problem upstream.",
-    body: "Trace friction back to the decisions, dependencies, and structures that created it.",
+    title: "Understand the system",
+    body: "Look beyond the immediate experience to understand how decisions, dependencies, and structures create friction for people.",
   },
   {
-    title: "Design for human judgment.",
+    title: "Protect human agency",
     body: "Give people the information, context, and control they need to make informed decisions.",
   },
   {
-    title: "Make the right thing easy.",
-    body: "Build expertise into the system so good decisions become easier to repeat at scale.",
+    title: "Decide what tech should take on",
+    body: "Build expertise into systems to reduce unnecessary effort and leave people free to focus on what requires their judgment, creativity, and attention.",
   },
 ];
 
