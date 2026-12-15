@@ -282,8 +282,8 @@
   }
 }
 
-/* About: white section after the Approach band. A half-width intro
- * beside two quarter-width lists, then a "What I'm reading" row. */
+/* About: white section after the Approach band. A wide intro
+ * with a "What I'm reading" card below it, beside two stacked lists. */
 .about {
   --about-ink: #0b1f66;
 
@@ -320,8 +320,10 @@
   margin-inline-start: -0.04em;
 }
 
+/* The opening line and the paragraphs share one line length. */
 .aboutLede {
   margin: var(--spacing-09) 0 0;
+  max-inline-size: 50rem;
   color: inherit;
   font-family: var(--font-family-display);
   font-size: clamp(1.5rem, 2.4vw, 2.125rem);
@@ -332,7 +334,7 @@
 
 .aboutText {
   margin: var(--spacing-06) 0 0;
-  max-width: 36em;
+  max-inline-size: 50rem;
   color: inherit;
   font-size: 1.125rem;
   line-height: 1.5;
@@ -375,7 +377,8 @@
 
 /* Light gray card around the reading row. */
 .reading {
-  margin-block-start: var(--spacing-12);
+  /* Adds to the row's 48px gap while stacked. */
+  margin-block-start: calc(var(--spacing-12) - var(--spacing-09));
   padding: var(--spacing-09);
   background-color: var(--layer-01);
 }
@@ -433,6 +436,7 @@
 @media (min-width: 66rem) {
   .aboutRow {
     grid-template-columns: 3fr 1fr;
+    grid-template-rows: auto 1fr;
     gap: 0;
   }
 
@@ -440,12 +444,22 @@
     padding-inline-end: var(--spacing-10);
   }
 
-  /* Practice and Experience stack in the last quarter, bottom-aligned
-   * with the intro text. */
+  /* Practice and Experience stack in the last quarter, beside both the
+   * intro and the reading card. */
   .aboutLists {
-    align-self: end;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
   }
 
+  /* Reading card under the intro, as wide as its text column. */
+  .reading {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    margin-block-start: var(--spacing-10);
+    margin-inline-end: var(--spacing-10);
+  }
 }
 
 @media (max-width: 41.99rem) {
@@ -454,7 +468,7 @@
   }
 
   .reading {
-    margin-block-start: var(--spacing-10);
+    margin-block-start: calc(var(--spacing-10) - var(--spacing-09));
     padding: var(--spacing-07) var(--spacing-06);
   }
 }

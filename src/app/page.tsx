@@ -101,7 +101,7 @@ const ABOUT_LISTS = [
 const APPROACH_PRINCIPLES = [
   {
     title: "Understand the system",
-    body: "Look beyond the immediate experience to understand how decisions, dependencies, and structures create friction for people.",
+    body: "Learn the hows and whys behind the experience and in what ways it affects the user.",
   },
   {
     title: "Protect human agency",
@@ -109,7 +109,7 @@ const APPROACH_PRINCIPLES = [
   },
   {
     title: "Decide what tech should take on",
-    body: "Build expertise into systems to reduce unnecessary effort and leave people free to focus on what requires their judgment, creativity, and attention.",
+    body: "Build the system to reduce unnecessary effort for users to give them space for what matters most to them.",
   },
 ];
 
@@ -238,20 +238,20 @@ export default async function HomePage() {
               About
             </h2>
             <p className={styles.aboutLede}>
-              I find my way through complicated problems by understanding how
-              people, information, and technology depend on one another.
+              I solve problems by understanding how people, information, and
+              technology work with one another.
             </p>
             <p className={styles.aboutText}>
               I’m particularly interested in the evolving relationship between
-              humans and technology. As our systems become increasingly
-              capable, I think one of the most important questions in design is
-              deciding which responsibilities we should give them and which we
-              should keep for ourselves.
+              humans and technology. As our systems become more capable, I
+              think one of the most important questions in design is deciding
+              which responsibilities we should give them and which we should
+              keep for ourselves.
             </p>
             <p className={styles.aboutText}>
               Lately, I’ve been exploring that question through AI-assisted
-              development, interactive prototyping, and reflecting on
-              human-computer interaction history.
+              explorations and reflecting on human-computer interaction
+              history.
             </p>
           </div>
 
@@ -267,34 +267,34 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
-        </div>
 
-        <div className={styles.reading}>
-          <h3 className={styles.aboutLabel}>What I’m reading</h3>
-          <figure className={styles.readingBook}>
-            <img
-              className={styles.readingCover}
-              src="/images/dream-machine-cover.jpg"
-              alt="Cover of The Dream Machine by M. Mitchell Waldrop"
-              width={676}
-              height={1000}
-            />
-            <div className={styles.readingText}>
-              <p className={styles.readingTitle}>The Dream Machine</p>
-              <p className={styles.readingAuthor}>M. Mitchell Waldrop</p>
-              <blockquote className={styles.readingQuote}>
-                <p>
-                  “The real significance of computing was to be found not in
-                  this gadget or that gadget, but in how the technology was
-                  woven into the fabric of human life — how computers could
-                  change the way people thought, the way they created, the way
-                  they communicated, the way they worked together, the way they
-                  organized themselves, even the way they apportioned power and
-                  responsibility.”
-                </p>
-              </blockquote>
-            </div>
-          </figure>
+          <div className={styles.reading}>
+            <h3 className={styles.aboutLabel}>What I’m reading</h3>
+            <figure className={styles.readingBook}>
+              <img
+                className={styles.readingCover}
+                src="/images/dream-machine-cover.jpg"
+                alt="Cover of The Dream Machine by M. Mitchell Waldrop"
+                width={676}
+                height={1000}
+              />
+              <div className={styles.readingText}>
+                <p className={styles.readingTitle}>The Dream Machine</p>
+                <p className={styles.readingAuthor}>M. Mitchell Waldrop</p>
+                <blockquote className={styles.readingQuote}>
+                  <p>
+                    “The real significance of computing was to be found not in
+                    this gadget or that gadget, but in how the technology was
+                    woven into the fabric of human life — how computers could
+                    change the way people thought, the way they created, the way
+                    they communicated, the way they worked together, the way they
+                    organized themselves, even the way they apportioned power and
+                    responsibility.”
+                  </p>
+                </blockquote>
+              </div>
+            </figure>
+          </div>
         </div>
       </section>
     </PageLayout>

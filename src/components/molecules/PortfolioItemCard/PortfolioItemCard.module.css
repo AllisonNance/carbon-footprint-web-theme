@@ -51,7 +51,6 @@
 
   .media {
     grid-area: media;
-    margin-block-end: 0;
   }
 
   .body {
@@ -104,9 +103,16 @@
    * media intrinsic sizes inflate the slot and overpower aspect-ratio. */
   min-block-size: 0;
   aspect-ratio: 16 / 10;
-  margin-block-end: var(--spacing-05);
   overflow: hidden;
   background-color: var(--layer-01);
+}
+
+/* Space below the image only where the text sits under it. Side by side,
+ * any margin here would push the year and client past the image. */
+@media (max-width: 65.99rem) {
+  .media {
+    margin-block-end: var(--spacing-05);
+  }
 }
 
 .media img,
@@ -233,6 +239,7 @@
   flex-wrap: wrap; /* long client names wrap instead of being cut off */
   margin-block-start: auto;
   color: var(--card-ink);
+  line-height: 1.2; /* tight, so the text sits on the image's bottom edge */
 }
 
 .year {
