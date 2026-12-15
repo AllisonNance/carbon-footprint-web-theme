@@ -14,7 +14,7 @@ interface Point {
  * pointing hand over links and buttons, I-beam over text fields; see
  * SiteCursor.module.css) and shows a labeled pill next to the pointer
  * over elements with a `data-cursor-label` attribute (e.g. portfolio
- * cards; light blue, or navy with `data-cursor-tone="purple"`).
+ * cards; light blue, or pink with `data-cursor-tone="pink"`).
  * Desktop-mouse only (`hover: hover` + `pointer: fine`); does nothing on
  * touch devices or inside the Sanity Studio.
  */
@@ -97,7 +97,7 @@ export function SiteCursor() {
       <span
         className={[
           styles.label,
-          labelTone === "purple" && styles.labelPurple,
+          labelTone === "pink" && styles.labelPink,
           "type-label-01",
         ]
           .filter(Boolean)

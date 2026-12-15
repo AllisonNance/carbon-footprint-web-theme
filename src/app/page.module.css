@@ -7,6 +7,9 @@
   --hero-bg: #dbe7ff;
   --hero-ink: #0b1f66;
 
+  /* Holds the glass-block canvas, which paints over the flat blue. */
+  position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   max-width: 75rem; /* 1200px */
   margin-inline: auto;
@@ -30,8 +33,9 @@
   margin: 0;
   color: inherit;
   font-family: var(--font-family-display); /* Noto Sans */
-  /* Sized to keep "Allison Nance" on one line at every width. */
-  font-size: clamp(3rem, 12.5vw, 11.5rem);
+  /* Top of the heading scale: 10.5rem here, 6rem section titles, 3rem
+   * Approach card titles, 2rem portfolio titles. Keeps "Allison Nance" on one line. */
+  font-size: clamp(3rem, 11.7vw, 10.5rem);
   white-space: nowrap;
   font-weight: 500;
   line-height: 0.86;
@@ -152,12 +156,14 @@
 
 /* ---------- Approach ------------------------------------------------ */
 
-/* Light blue band (the hero's), full window width, running down to the
- * footer. Same spread-shadow technique as .hero. */
+/* The hero's drifting glass-block gradient again, full window width, over
+ * the same flat blue fallback (spread-shadow technique as in .hero). */
 .approach {
   --approach-bg: #dbe7ff;
   --approach-ink: #0b1f66;
 
+  position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   max-width: 75rem; /* 1200px */
   margin-inline: auto;
@@ -174,7 +180,7 @@
   margin: 0;
   color: inherit;
   font-family: var(--font-family-display); /* Noto Sans */
-  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-size: clamp(3rem, 6.7vw, 6rem);
   font-weight: 600;
   line-height: 0.9;
   letter-spacing: -0.05em;
@@ -307,7 +313,7 @@
   margin: 0;
   color: inherit;
   font-family: var(--font-family-display); /* Noto Sans */
-  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-size: clamp(3rem, 6.7vw, 6rem);
   font-weight: 600;
   line-height: 0.9;
   letter-spacing: -0.05em;
@@ -392,7 +398,7 @@
   margin: 0;
   color: inherit;
   font-family: var(--font-family-display);
-  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;

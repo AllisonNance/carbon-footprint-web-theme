@@ -7,6 +7,7 @@ import {
   PortfolioItemCard,
   PortfolioItemGrid,
 } from "@components/molecules/PortfolioItemCard";
+import { GlassBlocks } from "@components/atoms/GlassBlocks";
 import { getSiteChrome } from "@/lib/getSiteChrome";
 import { PageLayout } from "@components/templates/PageLayout";
 import styles from "./page.module.css";
@@ -134,6 +135,7 @@ export default async function HomePage() {
       {/* Full-width light blue band: the name in large display type, the
        *  subtitle below it and a small portrait. */}
       <section className={styles.hero} aria-labelledby="hero-name">
+        <GlassBlocks />
         <h1 id="hero-name" className={styles.heroName}>
           Allison{" "}
           {/* Stacks the name on phones so it can be set larger. */}
@@ -171,14 +173,13 @@ export default async function HomePage() {
               item.cardMediaMobile?.[0],
             );
 
+            // Case studies, the usual kind, go unlabelled.
             const typeLabel =
-              item.portfolioItemType === "case-study"
-                ? "Case Study"
-                : item.portfolioItemType === "overview"
-                  ? "Overview"
-                  : item.portfolioItemType === "coming-soon"
-                    ? "Coming Soon"
-                    : undefined;
+              item.portfolioItemType === "overview"
+                ? "Overview"
+                : item.portfolioItemType === "coming-soon"
+                  ? "Coming Soon"
+                  : undefined;
 
             return (
               <PortfolioItemCard
@@ -208,6 +209,7 @@ export default async function HomePage() {
         className={`${styles.approach} ${styles.anchor}`}
         aria-labelledby="approach-title"
       >
+        <GlassBlocks startAt={40} />
         <h2 id="approach-title" className={styles.approachTitle}>
           Approach
         </h2>

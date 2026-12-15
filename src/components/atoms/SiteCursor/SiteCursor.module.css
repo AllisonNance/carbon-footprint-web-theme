@@ -69,8 +69,8 @@
   white-space: nowrap;
   padding: var(--spacing-02) var(--spacing-04);
   /* Very light blue, a clear step lighter than the hero's #dbe7ff, with
-   * navy text on linked cards (14.6:1); reversed to navy with light blue
-   * text on cards without a link. */
+   * navy text on linked cards (14.6:1); a light tint of the hero's pink,
+   * still with navy text (12.2:1), on cards without a link. */
   background-color: #f0f5ff;
   border: 1px solid #0b1f66;
   border-radius: 999px;
@@ -78,9 +78,8 @@
   animation: labelIn var(--motion-duration-fast, 120ms) ease-out;
 }
 
-.labelPurple {
-  background-color: #0b1f66;
-  color: #dbe7ff;
+.labelPink {
+  background-color: #f3e4f0;
 }
 
 @keyframes labelIn {

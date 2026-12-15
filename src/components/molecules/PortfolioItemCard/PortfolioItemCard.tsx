@@ -9,7 +9,8 @@ import { Tag } from "@components/atoms/Tag";
 import styles from "./PortfolioItemCard.module.css";
 
 export interface PortfolioItemCardProps extends HTMLAttributes<HTMLElement> {
-  /** Portfolio item type label above the media (e.g. "Project", "Case Study"). */
+  /** Optional type label above the media (e.g. "Coming Soon"). No label or
+   *  icon is shown without it. */
   portfolioItemType?: string;
   /** Portfolio item type icon. Defaults to a small catalog glyph. */
   portfolioItemTypeIcon?: ReactNode;
@@ -53,7 +54,7 @@ export const PortfolioItemCard = forwardRef<
   PortfolioItemCardProps
 >(function PortfolioItemCard(
   {
-    portfolioItemType = "Project",
+    portfolioItemType,
     portfolioItemTypeIcon,
     title,
     href,
@@ -79,12 +80,14 @@ export const PortfolioItemCard = forwardRef<
 
   const content = (
     <>
-      <div className={styles.eyebrow}>
-        <span className={styles.eyebrowIcon} aria-hidden>
-          {portfolioItemTypeIcon ?? <Catalog size={16} />}
-        </span>
-        <span>{portfolioItemType}</span>
-      </div>
+      {portfolioItemType && (
+        <div className={styles.eyebrow}>
+          <span className={styles.eyebrowIcon} aria-hidden>
+            {portfolioItemTypeIcon ?? <Catalog size={16} />}
+          </span>
+          <span>{portfolioItemType}</span>
+        </div>
+      )}
 
       <div className={styles.media}>
         {mobileMedia ? (
@@ -149,8 +152,8 @@ export const PortfolioItemCard = forwardRef<
       ref={ref}
       className={classes}
       data-cursor-label={hoverLabel}
-      // No link yet: the cursor label shows navy instead of light blue.
-      data-cursor-tone="purple"
+      // No link yet: the cursor label shows pink instead of light blue.
+      data-cursor-tone="pink"
       {...rest}
     >
       {content}

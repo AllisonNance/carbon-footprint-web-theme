@@ -1,0 +1,24 @@
+/* Sits behind the parent's content. The parent must be positioned and
+ * form its own stacking context; its background shows until the first
+ * frame is drawn, or for good if WebGL is unavailable. */
+.canvas {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: -1;
+  block-size: 100%;
+  max-inline-size: none; /* wider than the parent; undo the global reset */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    transition: none;
+  }
+}
