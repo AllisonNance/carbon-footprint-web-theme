@@ -20,7 +20,7 @@ export interface SiteFooterProps extends Omit<
   /** Site name shown above the tagline, linking home (as in the header). */
   brandName?: string;
   /** Supporting line. Accepts JSX for inline icons. */
-  tagline: ReactNode;
+  tagline?: ReactNode;
   /** Two inline text links shown below the tagline. */
   links?: SiteFooterNavItem[];
   /** Optional badge (e.g. an 88x31 image) shown left of the links. */
@@ -69,7 +69,7 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(
                   {brandName}
                 </a>
               )}
-              <p className={styles.tagline}>{tagline}</p>
+              {tagline && <p className={styles.tagline}>{tagline}</p>}
 
               {(badge || afterLinks || (links && links.length > 0)) && (
                 <div className={styles.links}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { FavoriteFilled, Location, Time } from "@carbon/icons-react";
+import { Location, Time } from "@carbon/icons-react";
 import { SiteFooter, type SiteFooterNavItem, type SiteFooterInfoItem } from "./SiteFooter";
 import styles from "./SiteFooter.module.css";
 
@@ -39,18 +39,6 @@ export function SiteFooterDefault({
   return (
     <SiteFooter
       brandName="Allison Nance"
-      tagline={
-        <span className={styles.credit}>
-          Designed and built with{" "}
-          <FavoriteFilled
-            className={styles.heart}
-            size={16}
-            aria-label="love"
-            role="img"
-          />{" "}
-          by Allison.
-        </span>
-      }
       links={footerLinks}
       infoItems={infoItems}
     />

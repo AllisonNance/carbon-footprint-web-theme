@@ -86,16 +86,6 @@
   flex-shrink: 0;
 }
 
-/* Credit line: Inter, with a light blue heart icon standing in for "love". */
-.credit {
-  font-family: var(--font-family-sans);
-}
-
-.heart {
-  vertical-align: -0.125em;
-  color: #dbe7ff; /* the light blue of the home hero */
-}
-
 .srOnly {
   position: absolute;
   inline-size: 1px;
