@@ -201,11 +201,3 @@
   block-size: 100%;
   object-fit: cover;
 }
-
-/* ---------- Konami Code theme (see src/styles/konami.css) ---------- */
-
-/* Keep the normal light frame so see-through featured images look the same. */
-:global([data-konami]) .media {
-  background-color: #f4f4f4;
-  border: 1px dashed #ff4fb3;
-}

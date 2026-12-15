@@ -203,7 +203,7 @@
   margin: var(--spacing-10) 0 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--approach-ink);
+  border: 1px solid var(--border-subtle-00);
 }
 
 .approachCard {
@@ -228,7 +228,7 @@
 }
 
 .approachCard + .approachCard {
-  border-block-start: 1px solid var(--approach-ink);
+  border-block-start: 1px solid var(--border-subtle-00);
 }
 
 .approachCardTitle {
@@ -271,7 +271,7 @@
 
   .approachCard + .approachCard {
     border-block-start: 0;
-    border-inline-start: 1px solid var(--approach-ink);
+    border-inline-start: 1px solid var(--border-subtle-00);
   }
 }
 
@@ -375,12 +375,13 @@
   letter-spacing: -0.025em;
 }
 
-/* Light gray card around the reading row. */
+/* Very light blue card around the reading row. */
 .reading {
   /* Adds to the row's 48px gap while stacked. */
   margin-block-start: calc(var(--spacing-12) - var(--spacing-09));
   padding: var(--spacing-09);
-  background-color: var(--layer-01);
+  background-color: #f0f5ff;
+  border: 1px solid var(--border-subtle-00);
 }
 
 .readingBook {

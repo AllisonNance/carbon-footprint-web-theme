@@ -5,7 +5,6 @@ import { urlFor } from "@/sanity/lib/image";
 import { layoutAssetsQuery } from "@/sanity/lib/queries";
 import { SiteCursor } from "@components/atoms/SiteCursor";
 import { BackToTop } from "@components/atoms/BackToTop";
-import { KonamiCode, KONAMI_RESTORE_SCRIPT } from "@components/atoms/KonamiCode";
 import "@styles/globals.css";
 
 interface LayoutAssets {
@@ -82,18 +81,14 @@ export default async function RootLayout({
   const brandFontCss = buildBrandFontCss(settings?.brandFont);
 
   return (
-    // The Konami Code theme sets an attribute on <html> before React
-    // hydrates, so React shouldn't warn about the mismatch.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: KONAMI_RESTORE_SCRIPT }} />
         {brandFontCss ? (
           <style dangerouslySetInnerHTML={{ __html: brandFontCss }} />
         ) : null}
       </head>
       <body>
         <SiteCursor />
-        <KonamiCode />
         {children}
         <BackToTop />
       </body>

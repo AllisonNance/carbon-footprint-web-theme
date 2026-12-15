@@ -67,19 +67,82 @@
   inset-block-start: 1rem; /* 16px */
   translate: 0 -50%;
   white-space: nowrap;
-  padding: var(--spacing-02) var(--spacing-04);
+  padding: 5px 14px;
   /* Very light blue, a clear step lighter than the hero's #dbe7ff, with
    * navy text on linked cards (14.6:1); a light tint of the hero's pink,
    * still with navy text (12.2:1), on cards without a link. */
-  background-color: #f0f5ff;
-  border: 1px solid #0b1f66;
-  border-radius: 999px;
+  --label-fill: #f0f5ff;
+  --label-line: #0b1f66;
   color: #0b1f66;
+  /* Pixel-art corners on the cursors' 2px grid: this element is the
+   * outline, cut into steps, and ::before is the fill one pixel inside. */
+  --px: 2px;
+  background-color: var(--label-line);
+  clip-path: polygon(
+    0 calc(4 * var(--px)),
+    calc(1 * var(--px)) calc(4 * var(--px)),
+    calc(1 * var(--px)) calc(2 * var(--px)),
+    calc(2 * var(--px)) calc(2 * var(--px)),
+    calc(2 * var(--px)) calc(1 * var(--px)),
+    calc(4 * var(--px)) calc(1 * var(--px)),
+    calc(4 * var(--px)) 0,
+    calc(100% - 4 * var(--px)) 0,
+    calc(100% - 4 * var(--px)) calc(1 * var(--px)),
+    calc(100% - 2 * var(--px)) calc(1 * var(--px)),
+    calc(100% - 2 * var(--px)) calc(2 * var(--px)),
+    calc(100% - 1 * var(--px)) calc(2 * var(--px)),
+    calc(100% - 1 * var(--px)) calc(4 * var(--px)),
+    100% calc(4 * var(--px)),
+    100% calc(100% - 4 * var(--px)),
+    calc(100% - 1 * var(--px)) calc(100% - 4 * var(--px)),
+    calc(100% - 1 * var(--px)) calc(100% - 2 * var(--px)),
+    calc(100% - 2 * var(--px)) calc(100% - 2 * var(--px)),
+    calc(100% - 2 * var(--px)) calc(100% - 1 * var(--px)),
+    calc(100% - 4 * var(--px)) calc(100% - 1 * var(--px)),
+    calc(100% - 4 * var(--px)) 100%,
+    calc(4 * var(--px)) 100%,
+    calc(4 * var(--px)) calc(100% - 1 * var(--px)),
+    calc(2 * var(--px)) calc(100% - 1 * var(--px)),
+    calc(2 * var(--px)) calc(100% - 2 * var(--px)),
+    calc(1 * var(--px)) calc(100% - 2 * var(--px)),
+    calc(1 * var(--px)) calc(100% - 4 * var(--px)),
+    0 calc(100% - 4 * var(--px))
+  );
   animation: labelIn var(--motion-duration-fast, 120ms) ease-out;
 }
 
+.label::before {
+  content: "";
+  position: absolute;
+  inset: var(--px);
+  z-index: -1;
+  background-color: var(--label-fill);
+  clip-path: polygon(
+    0 calc(3 * var(--px)),
+    calc(1 * var(--px)) calc(3 * var(--px)),
+    calc(1 * var(--px)) calc(1 * var(--px)),
+    calc(3 * var(--px)) calc(1 * var(--px)),
+    calc(3 * var(--px)) 0,
+    calc(100% - 3 * var(--px)) 0,
+    calc(100% - 3 * var(--px)) calc(1 * var(--px)),
+    calc(100% - 1 * var(--px)) calc(1 * var(--px)),
+    calc(100% - 1 * var(--px)) calc(3 * var(--px)),
+    100% calc(3 * var(--px)),
+    100% calc(100% - 3 * var(--px)),
+    calc(100% - 1 * var(--px)) calc(100% - 3 * var(--px)),
+    calc(100% - 1 * var(--px)) calc(100% - 1 * var(--px)),
+    calc(100% - 3 * var(--px)) calc(100% - 1 * var(--px)),
+    calc(100% - 3 * var(--px)) 100%,
+    calc(3 * var(--px)) 100%,
+    calc(3 * var(--px)) calc(100% - 1 * var(--px)),
+    calc(1 * var(--px)) calc(100% - 1 * var(--px)),
+    calc(1 * var(--px)) calc(100% - 3 * var(--px)),
+    0 calc(100% - 3 * var(--px))
+  );
+}
+
 .labelPink {
-  background-color: #f3e4f0;
+  --label-fill: #f3e4f0;
 }
 
 @keyframes labelIn {
@@ -97,13 +160,4 @@
   .label {
     animation: none;
   }
-}
-
-/* ---------- Konami Code theme (see src/styles/konami.css) ---------- */
-
-/* Dark pill with light pink text (14.7:1). */
-:global([data-konami]) .label {
-  background-color: #160b19;
-  border-color: #ff4fb3;
-  color: #ffd6ee;
 }

@@ -12,7 +12,7 @@ interface Point {
 /**
  * SiteCursor — swaps the system cursors for pixel-art ones (arrow,
  * pointing hand over links and buttons, I-beam over text fields; see
- * SiteCursor.module.css) and shows a labeled pill next to the pointer
+ * SiteCursor.module.css) and shows a pixel-edged label next to the pointer
  * over elements with a `data-cursor-label` attribute (e.g. portfolio
  * cards; light blue, or pink with `data-cursor-tone="pink"`).
  * Desktop-mouse only (`hover: hover` + `pointer: fine`); does nothing on

@@ -75,8 +75,7 @@
   font-weight: var(--font-weight-semibold, 600);
 }
 
-/* Deep enough to meet 4.5:1 on the light page; brighter versions for
-   the dark Konami theme are at the bottom of this file. */
+/* Deep enough to meet 4.5:1 on the light page. */
 .pink {
   color: #d1007a;
 }
@@ -95,27 +94,4 @@
 
 .orange {
   color: #b85300;
-}
-
-/* ---------- Konami Code theme (see src/styles/konami.css) ---------- */
-
-/* Brighter symbol colors so they still pop (5.6:1+) on the dark page. */
-:global([data-konami]) .pink {
-  color: #ff1fa0;
-}
-
-:global([data-konami]) .green {
-  color: #22b33a;
-}
-
-:global([data-konami]) .orange {
-  color: #ff7a00;
-}
-
-:global([data-konami]) .purple {
-  color: #b98cff;
-}
-
-:global([data-konami]) .blue {
-  color: #7aa2ff;
 }
