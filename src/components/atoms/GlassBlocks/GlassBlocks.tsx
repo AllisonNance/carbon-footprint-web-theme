@@ -17,6 +17,8 @@ uniform vec2 uSize;   // CSS px
 uniform float uScale; // device px per CSS px
 uniform float uBlock; // block size, CSS px
 uniform float uTime;  // seconds
+uniform sampler2D uTrail; // cursor trail strength, one texel per block
+uniform vec2 uGrid;       // blocks across and down
 
 // Half the width of the blurred join between blocks, in blocks.
 const float SOFT = 0.12;
@@ -82,6 +84,11 @@ void main() {
   vec2 glint = 1.0 - smoothstep(0.0, SOFT, abs(join - 0.5));
   c += max(glint.x, glint.y) * 0.009 * depth;
 
+  // Blocks the cursor has just passed over are a little darker and bluer.
+  // Colour that is already rich darkens less, to keep the text readable.
+  float trail = texture2D(uTrail, stepped / uGrid).r;
+  c *= mix(vec3(1.0), vec3(0.78, 0.85, 0.97), trail * (1.0 - 0.75 * depth));
+
   // A little noise, to stop the soft colours banding.
   c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
   gl_FragColor = vec4(c, 1.0);
@@ -89,6 +96,11 @@ void main() {
 `;
 
 const FRAME_MS = 1000 / 30;
+
+/** How far the cursor reaches, in blocks, and how long its trail takes to
+ *  fade to about a third, in seconds. */
+const TRAIL_REACH = 1.5;
+const TRAIL_FADE = 0.7;
 
 export interface GlassBlocksProps {
   /** Seconds into the drift to start from, so that two on one page don't
@@ -98,7 +110,8 @@ export interface GlassBlocksProps {
 
 /**
  * GlassBlocks — decorative full-window-width background: a gradient moving
- * beneath a grid of glass blocks. Fills its positioned parent's height.
+ * beneath a grid of glass blocks, which darken slightly in a trail behind
+ * the cursor. Fills its positioned parent's height.
  * Holds still for prefers-reduced-motion and stops while off screen.
  */
 export function GlassBlocks({ startAt = 0 }: GlassBlocksProps) {
@@ -141,6 +154,84 @@ export function GlassBlocks({ startAt = 0 }: GlassBlocksProps) {
     const uScale = uniform("uScale");
     const uBlock = uniform("uBlock");
     const uTime = uniform("uTime");
+    const uGrid = uniform("uGrid");
+
+    // The trail texture stays bound to unit 0, uTrail's default.
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    for (const [name, value] of [
+      [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+      [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+      [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+      [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+    ] as const) {
+      gl.texParameteri(gl.TEXTURE_2D, name, value);
+    }
+
+    // Per block: `heat` is set by the cursor and cools; `shown` eases
+    // towards it, so blocks don't snap on.
+    let block = 40;
+    let cols = 1;
+    let rows = 1;
+    let heat = new Float32Array(1);
+    let shown = new Float32Array(1);
+    let texels = new Uint8Array(1);
+    let trailActive = false;
+    let cursor: { x: number; y: number } | null = null;
+
+    const uploadTrail = () => {
+      gl.texImage2D(
+        gl.TEXTURE_2D, 0, gl.LUMINANCE, cols, rows, 0,
+        gl.LUMINANCE, gl.UNSIGNED_BYTE, texels,
+      );
+    };
+
+    const coolTrail = (seconds: number) => {
+      if (!trailActive) return;
+      const cool = Math.exp(-seconds / TRAIL_FADE);
+      const ease = 1 - Math.exp(-seconds / 0.06);
+      trailActive = false;
+      for (let i = 0; i < heat.length; i++) {
+        heat[i] *= cool;
+        shown[i] += (heat[i] - shown[i]) * ease;
+        texels[i] = Math.round(shown[i] * 255);
+        if (texels[i] > 0 || heat[i] > 0.004) trailActive = true;
+      }
+      uploadTrail();
+    };
+
+    /** Warms the blocks around a point given in blocks. */
+    const warm = (x: number, y: number) => {
+      const reach = Math.ceil(TRAIL_REACH);
+      for (let row = Math.floor(y) - reach; row <= Math.floor(y) + reach; row++) {
+        for (let col = Math.floor(x) - reach; col <= Math.floor(x) + reach; col++) {
+          if (row < 0 || col < 0 || row >= rows || col >= cols) continue;
+          const distance = Math.hypot(col + 0.5 - x, row + 0.5 - y);
+          const strength = Math.min(1, Math.max(0, 1.3 * (1 - distance / TRAIL_REACH)));
+          const i = row * cols + col;
+          heat[i] = Math.max(heat[i], strength);
+        }
+      }
+      trailActive = true;
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch" || !visible || reducedMotion.matches) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / block;
+      const y = (event.clientY - rect.top) / block;
+      if (x < 0 || y < 0 || x > rect.width / block || y > rect.height / block) {
+        cursor = null;
+        return;
+      }
+      // Fill in the path since the last event, so quick moves leave no gaps.
+      const from = cursor ?? { x, y };
+      const steps = Math.max(1, Math.ceil(Math.hypot(x - from.x, y - from.y) * 2));
+      for (let i = 1; i <= steps; i++) {
+        warm(from.x + ((x - from.x) * i) / steps, from.y + ((y - from.y) * i) / steps);
+      }
+      cursor = { x, y };
+    };
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -156,10 +247,13 @@ export function GlassBlocks({ startAt = 0 }: GlassBlocksProps) {
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
       const elapsed = now - last;
-      if (elapsed < FRAME_MS - 2) return;
+      // The gradient is slow enough for 30fps; the trail gets every frame.
+      if (!trailActive && elapsed < FRAME_MS - 2) return;
       last = now;
       // Capped, so it resumes where it left off after a pause.
-      time += Math.min(elapsed, 100) / 1000;
+      const seconds = Math.min(elapsed, 100) / 1000;
+      time += seconds;
+      coolTrail(seconds);
       draw();
     };
 
@@ -181,7 +275,17 @@ export function GlassBlocks({ startAt = 0 }: GlassBlocksProps) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(uSize, width, height);
       gl.uniform1f(uScale, scale);
-      gl.uniform1f(uBlock, width < 672 ? 28 : 40);
+      block = width < 672 ? 28 : 40;
+      gl.uniform1f(uBlock, block);
+      cols = Math.max(1, Math.ceil(width / block));
+      rows = Math.max(1, Math.ceil(height / block));
+      gl.uniform2f(uGrid, cols, rows);
+      heat = new Float32Array(cols * rows);
+      shown = new Float32Array(cols * rows);
+      texels = new Uint8Array(cols * rows);
+      trailActive = false;
+      cursor = null;
+      uploadTrail();
       draw();
     };
 
@@ -197,12 +301,14 @@ export function GlassBlocks({ startAt = 0 }: GlassBlocksProps) {
     });
     visibility.observe(parent);
     reducedMotion.addEventListener("change", update);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
 
     return () => {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       visibility.disconnect();
       reducedMotion.removeEventListener("change", update);
+      window.removeEventListener("pointermove", onPointerMove);
     };
   }, [startAt]);
 
